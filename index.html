@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Little Space | Personal Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f5f0e6;
+  --navy: #24364b;
+  --blue: #647991;
+  --muted: #88877e;
+  --line: #d9d1c2;
+}
+
+* { box-sizing: border-box; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: rgba(245,240,230,.95);
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+nav a {
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 12px;
+  margin-left: 18px;
+}
+
+nav a:hover { color: var(--blue); }
+
+section {
+  padding: 95px 10%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.eyebrow {
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: var(--blue);
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 95px);
+  line-height: 1.05;
+  margin: 20px 0;
+}
+
+h2 { font-size: 42px; }
+
+.italic { font-style: italic; }
+
+.intro {
+  max-width: 500px;
+  line-height: 1.9;
+  color: #696d70;
+}
+
+.button {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--cream);
+  padding: 14px 24px;
+  text-decoration: none;
+  border-radius: 3px;
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.section-label {
+  color: var(--blue);
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 25px 0;
+}
+
+.card {
+  border: 1px solid var(--line);
+  padding: 27px;
+  margin: 15px 0;
+  background: rgba(255,255,255,.2);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--blue);
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin-top: 0;
+}
+
+.card p {
+  color: #77766f;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  padding: 9px 15px;
+  font-size: 12px;
+  border-radius: 30px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 50px 15px 110px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.music {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: var(--navy);
+  color: var(--cream);
+  padding: 12px 17px;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 20;
+  box-shadow: 0 5px 20px #24364b30;
+  font-size: 12px;
+}
+
+.music button {
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+@media(max-width:650px) {
+  nav { padding: 18px 5%; }
+  nav a { margin-left: 8px; font-size: 10px; }
+  section { padding: 70px 7%; }
+  .two-col { grid-template-columns: 1fr; }
+  h2 { font-size: 34px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">My Little Space.</div>
+  <div>
+    <a href="#about">ABOUT</a>
+    <a href="#education">EDUCATION</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="eyebrow">✦ WELCOME TO MY PERSONAL SPACE ✦</span>
+  <h1>Hello,<br>I'm <span class="italic">Your Name.</span></h1>
+  <p class="intro">
+    A little space to share my journey, experiences,
+    skills, and everything I'm learning along the way.
+    Thank you for stopping by!
+  </p>
+  <div>
+    <a href="#about" class="button">EXPLORE MY WORLD ↓</a>
+  </div>
+  <p class="eyebrow" style="margin-top:65px">
+    SCROLL SLOWLY · GET TO KNOW ME
+  </p>
+</section>
+
+<section id="about">
+  <span class="section-label">01 — A LITTLE INTRODUCTION</span>
+  <h2>About Me<span class="italic">.</span></h2>
+  <p class="intro">
+    Hello! I'm Your Name, a student who enjoys learning
+    new things and exploring different opportunities.
+    I'm interested in administration, accounting,
+    data entry, and developing my digital skills.
+    I believe every small step is part of a bigger journey.
+  </p>
+</section>
+
+<section id="education">
+  <span class="section-label">02 — MY BACKGROUND</span>
+  <h2>Education<span class="italic">.</span></h2>
+
+  <div class="card">
+    <h3>Vocational High School</h3>
+    <p>Accounting and Finance</p>
+    <p>Class XII · 2026</p>
+  </div>
+</section>
+
+<section id="skills">
+  <span class="section-label">03 — THINGS I CAN DO</span>
+  <h2>My Skills<span class="italic">.</span></h2>
+
+  <div class="tags">
+    <span class="tag">Microsoft Excel</span>
+    <span class="tag">Microsoft Word</span>
+    <span class="tag">Data Entry</span>
+    <span class="tag">Document Scanning</span>
+    <span class="tag">Administration</span>
+    <span class="tag">Teamwork</span>
+    <span class="tag">Time Management</span>
+  </div>
+</section>
+
+<section id="experience">
+  <span class="section-label">04 — MY JOURNEY</span>
+  <h2>Experience<span class="italic">.</span></h2>
+
+  <div class="card">
+    <h3>Praktik Kerja Lapangan</h3>
+    <p>Administrative & Accounting Activities</p>
+    <p>
+      Gained practical experience in document scanning,
+      bank statement data entry, and organizing
+      financial information using Microsoft Excel.
+    </p>
+  </div>
+</section>
+
+<section id="projects">
+  <span class="section-label">05 — WHAT I'VE WORKED ON</span>
+  <h2>My Projects<span class="italic">.</span></h2>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Excel Practice</h3>
+      <p>
+        A collection of spreadsheet exercises,
+        data entry, sorting, and filtering.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Personal Portfolio</h3>
+      <p>
+        My first personal website, created
+        to document my learning journey.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <span class="section-label">06 — LET'S CONNECT</span>
+  <h2>Say Hello<span class="italic">.</span></h2>
+  <p class="intro">
+    Thank you for visiting my little space.
+    I'd love to connect and learn about new opportunities.
+  </p>
+  <a href="mailto:your-email@example.com" class="button">
+    SEND ME AN EMAIL ↗
+  </a>
+</section>
+
+<footer>
+  <p>Made with ♡ and a little bit of creativity.</p>
+  <p>© 2026 · MY LITTLE SPACE</p>
+</footer>
+
+<!-- MUSIC PLAYER -->
+<div class="music">
+  <span>♫</span>
+  <span>Restoe Bumi</span>
+  <button id="playBtn" onclick="toggleMusic()">▶</button>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="restoe-bumi.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById('bgMusic');
+const playBtn = document.getElementById('playBtn');
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      playBtn.textContent = 'Ⅱ';
+    }).catch(() => {
+      alert('Audio belum tersedia. Tambahkan file musik terlebih dahulu.');
+    });
+  } else {
+    music.pause();
+    playBtn.textContent = '▶';
+  }
+}
+</script>
+
+</body>
+</html>
