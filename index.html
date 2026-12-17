@@ -4,120 +4,160 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The personal portfolio of Septia Amanda Putri Ramadhani, Accounting Student.">
-  <title>Septia Amanda | Personal Portfolio</title>
+  <meta name="theme-color" content="#f8f5ee">
+  <meta name="description" content="The personal portfolio of Septia Amanda Putri Ramadhani, an Accounting Student.">
+  <title>Septia Amanda — Personal Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --cream: #f5f0e6;
-      --paper: #fffdf8;
-      --navy: #172b45;
-      --muted: #777b80;
-      --line: #ded8cc;
-      --accent: #b58b62;
+      --ivory: #f8f5ee;
+      --white: #fffefa;
+      --navy: #172a43;
+      --gold: #b49a70;
+      --gold-light: #d6c5a7;
+      --muted: #77766f;
+      --line: #e7e0d4;
+      --dark: #242a30;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--cream);
+      background: var(--ivory);
       color: var(--navy);
       font-family: "DM Sans", sans-serif;
       line-height: 1.7;
+      overflow-x: hidden;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button { font-family: inherit; }
 
     .container {
-      width: min(1100px, 88%);
+      width: min(1120px, 88%);
       margin: auto;
+    }
+
+    .announcement {
+      background: var(--navy);
+      color: #eee8dc;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
     }
 
     nav {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(245,240,230,.94);
-      backdrop-filter: blur(12px);
+      z-index: 100;
+      background: rgba(248,245,238,.94);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
 
     .nav-inner {
-      min-height: 76px;
+      min-height: 78px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 20px;
     }
 
-    .brand {
+    .logo {
       font-family: "Playfair Display", serif;
-      font-size: 23px;
-      font-weight: 700;
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: -1px;
     }
+
+    .logo span { color: var(--gold); }
 
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 23px;
-      font-size: 12px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      gap: 25px;
+      align-items: center;
     }
 
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      transition: .3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
 
     .hero {
-      min-height: 660px;
+      min-height: 690px;
       display: grid;
-      grid-template-columns: 1.2fr .8fr;
+      grid-template-columns: 1.15fr .85fr;
       align-items: center;
-      gap: 60px;
+      gap: 75px;
       padding: 90px 0;
     }
 
     .eyebrow {
-      text-transform: uppercase;
+      font-size: 10px;
       letter-spacing: 3px;
-      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--gold);
       font-weight: 700;
-      color: var(--accent);
     }
 
-    h1, h2, h3 {
+    .hero h1 {
       font-family: "Playfair Display", serif;
-      font-weight: 600;
-      line-height: 1.2;
+      font-size: clamp(52px, 7vw, 88px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin: 23px 0;
     }
 
-    h1 {
-      font-size: clamp(44px, 7vw, 78px);
-      margin: 20px 0;
+    .hero h1 em {
+      color: var(--gold);
+      font-weight: 400;
     }
 
-    h1 span { color: var(--accent); }
-
-    .hero p {
+    .hero-description {
+      max-width: 470px;
       color: var(--muted);
-      max-width: 480px;
-      margin-bottom: 28px;
+      font-size: 14px;
+      margin-bottom: 33px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
     }
 
     .button {
       display: inline-block;
       background: var(--navy);
       color: white;
-      padding: 13px 24px;
-      border: 1px solid var(--navy);
-      font-size: 12px;
-      letter-spacing: 1px;
+      padding: 14px 25px;
+      font-size: 10px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
+      border: 1px solid var(--navy);
       transition: .3s;
     }
 
@@ -126,184 +166,342 @@
       color: var(--navy);
     }
 
-    .photo-frame {
-      background: #e6ddce;
-      border: 1px solid var(--line);
-      padding: 14px;
-      transform: rotate(2deg);
-      box-shadow: 15px 15px 0 rgba(23,43,69,.08);
+    .text-link {
+      font-size: 11px;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 4px;
     }
 
-    .photo-placeholder {
-      min-height: 380px;
+    .portrait-area {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      justify-self: center;
+    }
+
+    .portrait-border {
+      position: absolute;
+      inset: -16px 16px 16px -16px;
+      border: 1px solid var(--gold-light);
+    }
+
+    .portrait {
+      position: relative;
+      background: #e9e1d3;
+      padding: 12px;
+      box-shadow: 0 22px 55px rgba(23,42,67,.12);
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .portrait-caption {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      background: #d9cdbb;
-      color: var(--navy);
+      justify-content: space-between;
+      padding: 12px 3px 2px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+    }
+
+    .hero-index {
+      position: absolute;
+      right: -34px;
+      bottom: 35px;
+      writing-mode: vertical-rl;
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 9px;
+    }
+
+    .intro-strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 23px 0;
+    }
+
+    .strip-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    section { padding: 110px 0; }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .section-title {
       font-family: "Playfair Display", serif;
-      font-size: 24px;
+      font-size: clamp(38px, 5vw, 57px);
+      font-weight: 500;
+      line-height: 1.2;
+      margin-top: 13px;
     }
 
-    section { padding: 100px 0; }
-
-    .section-heading {
-      margin-bottom: 45px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(34px, 5vw, 48px);
-      margin-top: 10px;
+    .section-number {
+      font-family: "Playfair Display", serif;
+      color: var(--gold);
+      font-size: 48px;
+      line-height: 1;
     }
 
     .about-grid {
       display: grid;
       grid-template-columns: .7fr 1.3fr;
-      gap: 55px;
-      align-items: start;
+      gap: 90px;
     }
 
-    .about-number {
+    .about-quote {
       font-family: "Playfair Display", serif;
-      font-size: 100px;
-      color: var(--accent);
-      line-height: 1;
+      font-size: 27px;
+      line-height: 1.5;
+      border-left: 2px solid var(--gold);
+      padding-left: 25px;
     }
 
-    .about-text {
+    .about-copy {
       color: var(--muted);
-      font-size: 16px;
+      font-size: 14px;
+    }
+
+    .about-copy p + p { margin-top: 18px; }
+
+    .about-signature {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 25px;
+      margin-top: 28px;
     }
 
     .dark-section {
       background: var(--navy);
-      color: var(--paper);
+      color: var(--white);
     }
 
-    .dark-section .eyebrow { color: #d5b18b; }
+    .dark-section .eyebrow { color: var(--gold-light); }
+
+    .dark-section .section-number { color: var(--gold-light); }
 
     .timeline {
-      border-left: 1px solid rgba(255,255,255,.3);
-      margin-left: 8px;
-      padding-left: 30px;
+      max-width: 850px;
+      margin-left: 10px;
+      border-left: 1px solid rgba(255,255,255,.25);
+      padding-left: 38px;
     }
 
     .timeline-item {
       position: relative;
-      margin-bottom: 35px;
+      padding-bottom: 42px;
     }
+
+    .timeline-item:last-child { padding-bottom: 0; }
 
     .timeline-item::before {
       content: "";
       position: absolute;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #d5b18b;
-      left: -36px;
-      top: 9px;
+      background: var(--gold-light);
+      left: -43px;
+      top: 10px;
+    }
+
+    .timeline-date {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .timeline-item h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      font-weight: 500;
+      margin: 8px 0;
     }
 
     .timeline-item p {
-      color: #c6ced7;
-      margin-top: 8px;
+      color: #c6cbd1;
+      font-size: 13px;
+      max-width: 650px;
     }
 
-    .cards {
+    .skills-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
     }
 
-    .card {
-      background: var(--paper);
+    .skill-card {
+      background: var(--white);
       border: 1px solid var(--line);
-      padding: 28px;
+      padding: 27px;
       transition: .3s;
     }
 
-    .card:hover {
+    .skill-card:hover {
+      border-color: var(--gold);
       transform: translateY(-5px);
-      box-shadow: 0 12px 30px rgba(23,43,69,.08);
     }
 
-    .card h3 {
-      font-size: 23px;
-      margin-bottom: 12px;
+    .skill-index {
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
     }
 
-    .card p { color: var(--muted); }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+    .skill-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      font-weight: 500;
+      margin: 10px 0;
     }
 
-    .skill {
-      border: 1px solid var(--line);
-      padding: 12px 18px;
-      background: var(--paper);
-      font-size: 13px;
-    }
-
-    .project-number {
-      color: var(--accent);
-      font-size: 12px;
-      letter-spacing: 2px;
-      margin-bottom: 18px;
-    }
-
-    .contact-box {
-      background: var(--navy);
-      color: white;
-      padding: 55px;
-      text-align: center;
-    }
-
-    .contact-box h2 {
-      font-size: clamp(34px, 5vw, 48px);
-      margin: 12px 0;
-    }
-
-    .contact-box p {
-      color: #c6ced7;
-      margin-bottom: 25px;
-    }
-
-    .contact-box .button {
-      background: var(--cream);
-      color: var(--navy);
-      border-color: var(--cream);
-    }
-
-    footer {
-      padding: 30px 0;
-      text-align: center;
+    .skill-card p {
       color: var(--muted);
       font-size: 12px;
     }
 
-    .music {
+    .experience-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .experience-note {
+      color: #c6cbd1;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      transition: .35s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 35px rgba(23,42,67,.08);
+    }
+
+    .project-visual {
+      min-height: 230px;
+      background: #eae3d6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 37px;
+    }
+
+    .project-content { padding: 28px; }
+
+    .project-label {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .project-content h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      font-weight: 500;
+      margin: 10px 0;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .contact-section {
+      padding: 0 0 100px;
+    }
+
+    .contact-panel {
+      background: #eee7d9;
+      border: 1px solid var(--gold-light);
+      padding: 75px 30px;
+      text-align: center;
+    }
+
+    .contact-panel h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 500;
+      margin: 14px 0;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 27px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #e9e1d3;
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .music-button {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 20;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
       background: var(--navy);
       color: white;
-      padding: 12px 17px;
-      font-size: 12px;
-      border: none;
+      border: 1px solid var(--gold);
+      padding: 13px 17px;
       cursor: pointer;
-      font-family: inherit;
+      font-size: 10px;
+      letter-spacing: 1px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.12);
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(25px);
-      transition: opacity .7s ease, transform .7s ease;
+      transform: translateY(24px);
+      transition: opacity .75s ease, transform .75s ease;
     }
 
     .reveal.visible {
@@ -311,50 +509,82 @@
       transform: translateY(0);
     }
 
-    @media(max-width: 750px) {
+    @media(max-width: 800px) {
       .nav-inner {
         flex-direction: column;
+        justify-content: center;
         padding: 16px 0;
       }
 
       .nav-links {
         justify-content: center;
-        gap: 12px;
-        font-size: 10px;
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 9px;
       }
 
       .hero {
         grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 70px 0;
+        gap: 55px;
+        padding: 75px 0;
       }
 
-      .photo-frame {
-        max-width: 390px;
-        margin: auto;
+      .portrait-area { width: 85%; }
+
+      .portrait img { height: 400px; }
+
+      .about-grid, .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
       }
 
-      .photo-placeholder { min-height: 300px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
 
-      .about-grid, .cards { grid-template-columns: 1fr; }
+      section { padding: 80px 0; }
+    }
 
-      section { padding: 70px 0; }
+    @media(max-width: 520px) {
+      .container { width: 90%; }
 
-      .contact-box { padding: 35px 20px; }
+      .hero h1 { letter-spacing: -2px; }
+
+      .skills-grid, .project-grid { grid-template-columns: 1fr; }
+
+      .section-top { align-items: start; }
+
+      .section-number { font-size: 35px; }
+
+      .strip-inner { justify-content: center; }
+
+      .portrait img { height: 350px; }
+
+      .contact-panel { padding: 55px 20px; }
+
+      .footer-inner { justify-content: center; text-align: center; }
     }
 
     @media(prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
   </style>
 </head>
 
 <body>
 
+  <div class="announcement">
+    A PERSONAL SPACE FOR LEARNING · CREATIVITY · GROWTH
+  </div>
+
   <nav>
     <div class="container nav-inner">
-      <a class="brand" href="#home">Septia.</a>
+      <a class="logo" href="#home">Septia<span>.</span></a>
       <div class="nav-links">
         <a href="#home">Home</a>
         <a href="#about">About</a>
@@ -368,57 +598,102 @@
   </nav>
 
   <main>
+
     <header class="container hero" id="home">
       <div class="reveal">
-        <div class="eyebrow">Personal Portfolio · 2026</div>
-        <h1>Hello, I'm<br><span>Septia Amanda.</span></h1>
-        <p>
-          An Accounting Student passionate about administration,
-          accounting, and technology. Always curious, always learning.
+        <div class="eyebrow">Welcome to my personal portfolio</div>
+        <h1>Thoughtful<br>work. <em>Endless</em><br>possibilities.</h1>
+        <p class="hero-description">
+          Hello, I'm Septia Amanda Putri Ramadhani.
+          An Accounting Student with an interest in administration,
+          financial records, and technology. Always learning,
+          growing, and exploring new possibilities.
         </p>
-        <a href="#about" class="button">Discover My Story</a>
+        <div class="hero-actions">
+          <a href="#projects" class="button">Explore My Work</a>
+          <a href="#about" class="text-link">Discover My Story ↗</a>
+        </div>
       </div>
 
-    <img src="./manda.jpeg"
-     alt="Septia Amanda"
-     style="display:block;width:100%;height:380px;object-fit:cover;">
+      <div class="portrait-area reveal">
+        <div class="portrait-border"></div>
+        <div class="portrait">
+          <img src="./manda.jpeg" alt="Portrait of Septia Amanda">
+          <div class="portrait-caption">
+            <span>Septia Amanda</span>
+            <span>Portfolio · 2026</span>
+          </div>
+        </div>
+        <div class="hero-index">PERSONAL PORTFOLIO — 01</div>
+      </div>
     </header>
 
+    <div class="intro-strip">
+      <div class="container strip-inner">
+        <span>Accounting Student</span>
+        <span>✦</span>
+        <span>Curious Mind</span>
+        <span>✦</span>
+        <span>Continuous Learning</span>
+        <span>✦</span>
+        <span>Future Professional</span>
+      </div>
+    </div>
+
     <section id="about">
-      <div class="container about-grid">
-        <div class="reveal">
-          <div class="eyebrow">01 / About</div>
-          <div class="about-number">01</div>
-        </div>
-        <div class="reveal">
-          <div class="section-heading">
-            <h2>A Little About Me</h2>
+      <div class="container">
+        <div class="section-top reveal">
+          <div>
+            <div class="eyebrow">01 — Get to know me</div>
+            <h2 class="section-title">A Little About Me</h2>
           </div>
-          <p class="about-text">
-            My name is Septia Amanda Putri Ramadhani. I am an Accounting
-            student who enjoys discovering new things, especially in
-            administration, accounting, and technology.
-            <br><br>
-            I believe that every experience is an opportunity to grow.
-            I enjoy developing my skills, learning new tools, and
-            challenging myself to become better every day.
-          </p>
+          <div class="section-number">01</div>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-quote">
+            "Every small step is part of a bigger journey."
+          </div>
+          <div class="about-copy">
+            <p>
+              My name is Septia Amanda Putri Ramadhani.
+              I am an Accounting Student who enjoys learning new things,
+              especially in administration, accounting, and technology.
+            </p>
+            <p>
+              I am interested in understanding how information is
+              organized, how financial records are managed, and how
+              digital tools can make everyday work more effective.
+            </p>
+            <p>
+              I believe that curiosity, consistency, and a willingness
+              to learn are important parts of personal and professional growth.
+            </p>
+            <div class="about-signature">Septia Amanda</div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="dark-section" id="education">
       <div class="container">
-        <div class="section-heading reveal">
-          <div class="eyebrow">02 / Education</div>
-          <h2>My Education</h2>
+        <div class="section-top reveal">
+          <div>
+            <div class="eyebrow">02 — Academic background</div>
+            <h2 class="section-title">My Education</h2>
+          </div>
+          <div class="section-number">02</div>
         </div>
+
         <div class="timeline reveal">
           <div class="timeline-item">
+            <div class="timeline-date">Current Education</div>
             <h3>Vocational High School</h3>
             <p>Accounting and Financial Institution · Grade XII</p>
-            <p>Currently developing knowledge in accounting,
-              financial administration, and office management.</p>
+            <p>
+              Learning the fundamentals of accounting, financial
+              administration, business records, and office practices.
+            </p>
           </div>
         </div>
       </div>
@@ -426,35 +701,84 @@
 
     <section id="skills">
       <div class="container">
-        <div class="section-heading reveal">
-          <div class="eyebrow">03 / Skills</div>
-          <h2>What I Can Do</h2>
+        <div class="section-top reveal">
+          <div>
+            <div class="eyebrow">03 — My capabilities</div>
+            <h2 class="section-title">Skills & Interests</h2>
+          </div>
+          <div class="section-number">03</div>
         </div>
-        <div class="skills reveal">
-          <span class="skill">Microsoft Excel</span>
-          <span class="skill">Data Entry</span>
-          <span class="skill">Document Scanning</span>
-          <span class="skill">Data Organization</span>
-          <span class="skill">Financial Administration</span>
-          <span class="skill">Attention to Detail</span>
-          <span class="skill">Teamwork</span>
-          <span class="skill">Willingness to Learn</span>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-index">01</div>
+            <h3>Microsoft Excel</h3>
+            <p>Basic spreadsheet work, data organization, sorting, and filtering.</p>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-index">02</div>
+            <h3>Data Entry</h3>
+            <p>Entering and organizing information with attention to detail.</p>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-index">03</div>
+            <h3>Administration</h3>
+            <p>Document organization and administrative support activities.</p>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-index">04</div>
+            <h3>Document Handling</h3>
+            <p>Scanning, arranging, and managing digital documents.</p>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-index">05</div>
+            <h3>Accounting</h3>
+            <p>Developing foundational knowledge of accounting processes.</p>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-index">06</div>
+            <h3>Continuous Learning</h3>
+            <p>Curiosity, adaptability, and enthusiasm for learning new tools.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="dark-section" id="experience">
       <div class="container">
-        <div class="section-heading reveal">
-          <div class="eyebrow">04 / Experience</div>
-          <h2>Learning Through Experience</h2>
+        <div class="section-top reveal">
+          <div>
+            <div class="eyebrow">04 — Practical journey</div>
+            <h2 class="section-title">Experience</h2>
+          </div>
+          <div class="section-number">04</div>
         </div>
-        <div class="timeline reveal">
-          <div class="timeline-item">
-            <h3>Practical Work Experience</h3>
-            <p>Accounting & Administrative Tasks</p>
-            <p>Practiced entering bank statement data into Excel,
-              organizing financial records, and scanning documents.</p>
+
+        <div class="experience-grid reveal">
+          <div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:30px;font-weight:500;">
+              Learning Beyond the Classroom
+            </h3>
+            <p class="experience-note">
+              Turning classroom knowledge into practical experience.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">Practical Work Experience</div>
+              <h3>Accounting & Administration</h3>
+              <p>
+                Practiced entering bank statement information into
+                Microsoft Excel, organizing financial records,
+                and scanning supporting documents.
+              </p>
+              <p>
+                This experience helped me understand the importance
+                of accuracy, organization, and responsibility in
+                administrative work.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -462,42 +786,72 @@
 
     <section id="projects">
       <div class="container">
-        <div class="section-heading reveal">
-          <div class="eyebrow">05 / Projects</div>
-          <h2>Selected Works</h2>
+        <div class="section-top reveal">
+          <div>
+            <div class="eyebrow">05 — Selected work</div>
+            <h2 class="section-title">My Projects</h2>
+          </div>
+          <div class="section-number">05</div>
         </div>
-        <div class="cards">
-          <article class="card reveal">
-            <div class="project-number">PROJECT 01</div>
-            <h3>Financial Data Entry</h3>
-            <p>Organizing bank statement information using Microsoft Excel.</p>
+
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-visual">01</div>
+            <div class="project-content">
+              <div class="project-label">Spreadsheet Practice</div>
+              <h3>Financial Data Entry</h3>
+              <p>
+                A practical learning activity focused on entering,
+                arranging, and reviewing financial statement data
+                using Microsoft Excel.
+              </p>
+            </div>
           </article>
-          <article class="card reveal">
-            <div class="project-number">PROJECT 02</div>
-            <h3>Document Management</h3>
-            <p>Practicing document scanning, organization, and digital filing.</p>
+
+          <article class="project-card reveal">
+            <div class="project-visual">02</div>
+            <div class="project-content">
+              <div class="project-label">Administrative Practice</div>
+              <h3>Document Organization</h3>
+              <p>
+                A document management practice involving scanning,
+                organizing, and maintaining digital records.
+              </p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="contact">
+    <section class="contact-section" id="contact">
       <div class="container">
-        <div class="contact-box reveal">
-          <div class="eyebrow">06 / Contact</div>
+        <div class="contact-panel reveal">
+          <div class="eyebrow">06 — Get in touch</div>
           <h2>Let's Connect.</h2>
-          <p>Have a question or an opportunity? I'd love to hear from you.</p>
-          <a class="button" href="mailto:septiaamanda2998@gmail.com">Send Me an Email</a>
+          <p>
+            Thank you for visiting my portfolio.
+            Feel free to reach out through email.
+          </p>
+          <a class="button" href="mailto:septiaamanda2998@gmail.com">
+            Contact Me
+          </a>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer>
-    © 2026 Septia Amanda Putri Ramadhani · Made with curiosity and passion.
+    <div class="container footer-inner">
+      <span>© 2026 SEPTIA AMANDA PUTRI RAMADHANI</span>
+      <span>MADE WITH CURIOSITY & PURPOSE.</span>
+    </div>
   </footer>
 
-  <button class="music" id="musicButton" type="button">♫ Music: Off</button>
+  <button class="music-button" id="musicButton" type="button">
+    ♫ MUSIC: OFF
+  </button>
+
   <audio id="backgroundMusic" loop>
     <source src="restoe-bumi.mp3" type="audio/mpeg">
   </audio>
@@ -523,13 +877,13 @@
       if (music.paused) {
         try {
           await music.play();
-          musicButton.textContent = "♫ Music: On";
+          musicButton.textContent = "♫ MUSIC: ON";
         } catch (error) {
-          musicButton.textContent = "♫ Audio unavailable";
+          musicButton.textContent = "♫ AUDIO UNAVAILABLE";
         }
       } else {
         music.pause();
-        musicButton.textContent = "♫ Music: Off";
+        musicButton.textContent = "♫ MUSIC: OFF";
       }
     });
   </script>
