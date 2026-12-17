@@ -886,45 +886,32 @@
     </div>
   </footer>
 
-  <button class="music-button" id="musicButton" type="button">
-    ♫ MUSIC: OFF
-  </button>
+ 
+<!-- Spotify Music Button -->
+<a
+  class="music-button"
+  href="https://open.spotify.com/playlist/7K2blMWw9CAm5UdVJMPt69"
+  target="_blank"
+  rel="noopener noreferrer"
+  style="text-decoration: none;"
+>
+  ♫ LISTEN ON SPOTIFY ↗
+</a>
 
-  <audio id="backgroundMusic" loop>
-    <source src="restoe-bumi.mp3" type="audio/mpeg">
-  </audio>
-
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach(element => {
-      observer.observe(element);
-    });
-
-    const musicButton = document.getElementById("musicButton");
-    const music = document.getElementById("backgroundMusic");
-
-    musicButton.addEventListener("click", async () => {
-      if (music.paused) {
-        try {
-          await music.play();
-          musicButton.textContent = "♫ MUSIC: ON";
-        } catch (error) {
-          musicButton.textContent = "♫ AUDIO UNAVAILABLE";
-        }
-      } else {
-        music.pause();
-        musicButton.textContent = "♫ MUSIC: OFF";
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
       }
     });
-  </script>
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+</script>
 
 </body>
 </html>
