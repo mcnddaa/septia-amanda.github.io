@@ -914,6 +914,37 @@
     observer.observe(element);
   });
 </script>
+<script>
+document.addEventListener("click", function(e) {
+  const bow = document.createElement("span");
 
+  bow.innerHTML = "🎀";
+  bow.style.position = "fixed";
+  bow.style.left = e.clientX + "px";
+  bow.style.top = e.clientY + "px";
+  bow.style.fontSize = "24px";
+  bow.style.pointerEvents = "none";
+  bow.style.zIndex = "99999";
+  bow.style.animation = "bowFloat 1.2s ease-out forwards";
+
+  document.body.appendChild(bow);
+
+  setTimeout(() => bow.remove(), 1200);
+});
+
+const style = document.createElement("style");
+style.textContent = `
+@keyframes bowFloat {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -100px) scale(1.4) rotate(25deg);
+  }
+}`;
+document.head.appendChild(style);
+</script>
 </body>
 </html>
